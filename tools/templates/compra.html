@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+{% include "_head.html" %}
+<title>Lista de la compra · Recetario de Li You</title>
+<meta name="description" content="Junta los ingredientes de varias recetas de Li You en una lista para la compra.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <a class="crumb" href="../">← Todas las recetas</a>
+  <header class="hero">
+    <div class="kicker">Para ir al súper</div>
+    <h1>Lista de la compra</h1>
+    <p class="small" style="margin:0">Elige las recetas y ve tachando lo que compras. Las cantidades son las de cada receta; no se suman ni se cambian. La lista se guarda en este móvil.</p>
+  </header>
+
+  <section class="view">
+    <div>
+      <h2>Recetas</h2>
+      <ul class="ingr" id="pick">
+        {% for r in recipes %}<li><label><input type="checkbox" id="r-{{ r.slug }}" data-slug="{{ r.slug }}"><span>{{ r.title }} <span class="small">· {{ r.facts | map("md") | join(" · ") }}</span></span></label></li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div id="list-box" class="group" style="gap:1rem">
+      <h2>Tu lista</h2>
+      <p class="empty" id="list-empty">Marca una o varias recetas arriba y aquí aparecerán sus ingredientes.</p>
+      <div id="list"></div>
+      <div class="list-actions" id="list-actions" hidden>
+        <button type="button" class="timer-btn" id="copy">Copiar la lista</button>
+        <button type="button" class="timer-btn" id="clear">Vaciar</button>
+        <span class="small" id="copy-msg" role="status"></span>
+      </div>
+    </div>
+  </section>
+  <footer><span>Del cuaderno de Li You.</span></footer>
+</div>
+<script type="application/json" id="compra-data">{{ data }}</script>
+<script src="../assets/compra.js"></script>
+<script>
+(function () {
+  const DATA = JSON.parse(document.getElementById("compra-data").textContent);
+  const bySlug = Object.fromEntries(DATA.map((r) => [r.slug, r]));
+  const $ = (id) => document.getElementById(id);
+  let confirmClear = false;
+
+  function render() {
+    const s = Compra.load();
+    document.querySelectorAll("#pick input").forEach((cb) => (cb.checked = s.slugs.includes(cb.dataset.slug)));
+    const list = $("list");
+    list.innerHTML = "";
+    s.slugs.filter((slug) => bySlug[slug]).forEach((slug) => {
+      const r = bySlug[slug];
+      const h = document.createElement("div");
+      h.className = "group-label";
+      h.textContent = r.title;
+      const ul = document.createElement("ul");
+      ul.className = "ingr";
+      r.ingredients.forEach((html, i) => {
+        const key = slug + ":" + i;
+        const li = document.createElement("li");
+        li.innerHTML = '<label><input type="checkbox" id="c-' + slug + "-" + i + '"><span>' + html + "</span></label>";
+        const cb = li.querySelector("input");
+        cb.checked = !!s.checked[key];
+        cb.onchange = () => { const t = Compra.load(); t.checked[key] = cb.checked; Compra.save(t); };
+        ul.appendChild(li);
+      });
+      list.append(h, ul);
+    });
+    const any = s.slugs.length > 0;
+    $("list-empty").hidden = any;
+    $("list-actions").hidden = !any;
+  }
+
+  document.querySelectorAll("#pick input").forEach((cb) => {
+    cb.onchange = () => { if (Compra.has(cb.dataset.slug) !== cb.checked) Compra.toggle(cb.dataset.slug); render(); };
+  });
+
+  function asText() {
+    const s = Compra.load(), tmp = document.createElement("div");
+    return s.slugs.filter((slug) => bySlug[slug]).map((slug) => {
+      const r = bySlug[slug];
+      const lines = r.ingredients.map((html, i) => { tmp.innerHTML = html; return (s.checked[slug + ":" + i] ? "✓ " : "• ") + tmp.textContent; });
+      return r.title + "\n" + lines.join("\n");
+    }).join("\n\n");
+  }
+  $("copy").onclick = () => {
+    const text = asText();
+    const done = () => ($("copy-msg").textContent = "Copiada. Pégala en un mensaje o en las notas.");
+    try {
+      navigator.clipboard.writeText(text).then(done, () => ($("copy-msg").textContent = "No se pudo copiar en este móvil."));
+    } catch (e) { $("copy-msg").textContent = "No se pudo copiar en este móvil."; }
+  };
+  $("clear").onclick = () => {
+    if (!confirmClear) { confirmClear = true; $("clear").textContent = "Toca otra vez para vaciar"; return; }
+    confirmClear = false; $("clear").textContent = "Vaciar";
+    Compra.save({ slugs: [], checked: {} }); $("copy-msg").textContent = ""; render();
+  };
+  render();
+})();
+</script>
+</body>
+</html>

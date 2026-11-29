@@ -120,3 +120,17 @@
     if (e.key === "Escape") closeCook();
   });
 })();
+
+// Botón de la lista de la compra
+(function () {
+  const btn = document.getElementById("to-list");
+  if (!btn || !window.Compra) return;
+  const slug = JSON.parse(document.getElementById("receta-data").textContent).slug;
+  function paint() {
+    const on = Compra.has(slug);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.textContent = on ? "✓ En la lista de la compra" : "Añadir a la lista de la compra";
+  }
+  btn.onclick = () => { Compra.toggle(slug); paint(); };
+  paint();
+})();

@@ -8,6 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Kalam:wght@400&display=swap">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Li You">
 <title>Patatas a la importancia · Recetario de Li You</title>
 <meta name="description" content="Patatas a la importancia, del cuaderno de recetas de Li You.">
 <link rel="stylesheet" href="../assets/style.css">
@@ -32,6 +36,10 @@
   <section class="view" id="v-receta">
     <p class="version">Versión editada para cocinar. Lo que ella escribió, palabra por palabra, está en «Cuaderno».</p>
     <button class="btn-cook" id="start-cook" type="button">Cocinar paso a paso</button>
+    <div class="list-actions">
+      <button type="button" class="timer-btn" id="to-list" aria-pressed="false">Añadir a la lista de la compra</button>
+      <a class="small" href="../compra/">Ver la lista</a>
+    </div>
 
     <div>
       <h2>Ingredientes</h2>
@@ -160,6 +168,7 @@
 </div>
 
 <script type="application/json" id="receta-data">{"slug": "patatas-importancia", "steps": [{"phase": "", "html": "Pelar las patatas y cortarlas en redondo, un poco gordas. Añadir la sal.", "timers": []}, {"phase": "", "html": "Pasarlas por la harina. Batir el huevo.", "timers": []}, {"phase": "", "html": "Poner la sartén con el aceite. Cuando esté caliente, pasar las patatas por el huevo y freírlas hasta que se doren.", "timers": []}, {"phase": "", "html": "Sacarlas a una cazuela, bien colocadas.", "timers": []}, {"phase": "", "html": "Machacar el ajo y el perejil.", "timers": []}, {"phase": "", "html": "En el aceite de freírlas, poner la cebolla picada y refreírla. Luego agregarle una cucharadita pequeña de harina y que se refría.", "timers": []}, {"phase": "", "html": "Agregar el ajo y el perejil con 650 ml de agua, una hoja de laurel y una pastilla de Starlux.", "timers": []}, {"phase": "", "html": "Cuando empiece a hervir, se echa a la cazuela y que cuezan por lo menos media hora.", "timers": [{"label": "media hora", "seconds": 1800}]}]}</script>
+<script src="../assets/compra.js"></script>
 <script src="../assets/receta.js"></script>
 </body>
 </html>

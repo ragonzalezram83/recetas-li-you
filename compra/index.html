@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Kalam:wght@400&display=swap">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Li You">
+<title>Lista de la compra · Recetario de Li You</title>
+<meta name="description" content="Junta los ingredientes de varias recetas de Li You en una lista para la compra.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <a class="crumb" href="../">← Todas las recetas</a>
+  <header class="hero">
+    <div class="kicker">Para ir al súper</div>
+    <h1>Lista de la compra</h1>
+    <p class="small" style="margin:0">Elige las recetas y ve tachando lo que compras. Las cantidades son las de cada receta; no se suman ni se cambian. La lista se guarda en este móvil.</p>
+  </header>
+
+  <section class="view">
+    <div>
+      <h2>Recetas</h2>
+      <ul class="ingr" id="pick">
+        <li><label><input type="checkbox" id="r-cocido" data-slug="cocido"><span>Cocido casero <span class="small">· Para 6 personas · En olla exprés</span></span></label></li>
+        <li><label><input type="checkbox" id="r-croquetas" data-slug="croquetas"><span>Croquetas de cocido <span class="small">· Salen unas 65 a 75 croquetas · Dos días: masa y fritura</span></span></label></li>
+        <li><label><input type="checkbox" id="r-muslos-de-pollo" data-slug="muslos-de-pollo"><span>Muslos de pollo guisados <span class="small">· Para 4 personas</span></span></label></li>
+        <li><label><input type="checkbox" id="r-costillas" data-slug="costillas"><span>Costillas adobadas con patatas <span class="small">· Para 4 personas · En olla exprés</span></span></label></li>
+        <li><label><input type="checkbox" id="r-albondigas" data-slug="albondigas"><span>Albóndigas en salsa <span class="small">· Para 5 personas</span></span></label></li>
+        <li><label><input type="checkbox" id="r-conejo" data-slug="conejo"><span>Conejo al ajillo <span class="small">· Para 3 personas</span></span></label></li>
+        <li><label><input type="checkbox" id="r-lengua" data-slug="lengua"><span>Lengua de cerdo guisada <span class="small">· 6 lenguas</span></span></label></li>
+        <li><label><input type="checkbox" id="r-patatas-importancia" data-slug="patatas-importancia"><span>Patatas a la importancia <span class="small">· Para 3 personas</span></span></label></li>
+        <li><label><input type="checkbox" id="r-macarrones" data-slug="macarrones"><span>Macarrones con chorizo y carne picada <span class="small">· Para 4 personas</span></span></label></li>
+        <li><label><input type="checkbox" id="r-huevos-rellenos" data-slug="huevos-rellenos"><span>Huevos rellenos <span class="small">· Para 3 personas</span></span></label></li>
+        <li><label><input type="checkbox" id="r-calamares" data-slug="calamares"><span>Calamares en su tinta <span class="small">· Para 4 personas</span></span></label></li>
+        <li><label><input type="checkbox" id="r-arroz-con-leche" data-slug="arroz-con-leche"><span>Arroz con leche <span class="small">· En 4 copas</span></span></label></li>
+        
+      </ul>
+    </div>
+
+    <div id="list-box" class="group" style="gap:1rem">
+      <h2>Tu lista</h2>
+      <p class="empty" id="list-empty">Marca una o varias recetas arriba y aquí aparecerán sus ingredientes.</p>
+      <div id="list"></div>
+      <div class="list-actions" id="list-actions" hidden>
+        <button type="button" class="timer-btn" id="copy">Copiar la lista</button>
+        <button type="button" class="timer-btn" id="clear">Vaciar</button>
+        <span class="small" id="copy-msg" role="status"></span>
+      </div>
+    </div>
+  </section>
+  <footer><span>Del cuaderno de Li You.</span></footer>
+</div>
+<script type="application/json" id="compra-data">[{"slug": "cocido", "title": "Cocido casero", "ingredients": ["300 g de garbanzos", "300 g de punta de jamón", "400 g de carne de morcillo", "1 hueso de ternera que tenga nervio", "1 puerro", "1 zanahoria", "150 g de tocino", "1 chorizo de 350 g", "Sal, 10 o 15 g (al gusto)", "Agua, hasta donde pida la olla"]}, {"slug": "croquetas", "title": "Croquetas de cocido", "ingredients": ["Unos 250 g de lo que sobre del cocido: la carne, el jamón, el chorizo y el tocino, bien escogido", "90 ml de aceite", "110 g de cebolla", "187 g de harina", "1 litro y medio de leche", "2 o 3 huevos", "Pan rallado", "Aceite abundante para freír"]}, {"slug": "muslos-de-pollo", "title": "Muslos de pollo guisados", "ingredients": ["1 kg de muslos de pollo", "1 cebolla de 280 g", "1 pimiento rojo de 180 g", "1 pimiento verde de 180 g", "1 zanahoria", "200 g de tomate triturado", "3 dientes de ajo grandes", "Media pastilla de Starlux", "Medio vaso de agua", "Aceite, 25 ml más o menos", "Media cucharadita de pimentón", "Sal"]}, {"slug": "costillas", "title": "Costillas adobadas con patatas", "ingredients": ["500 g de costillas de cerdo adobadas", "2 dientes de ajo", "Un poco de orégano", "400 ml de agua", "1 kg de patatas", "Aceite al gusto, 20 ml más o menos"]}, {"slug": "albondigas", "title": "Albóndigas en salsa", "ingredients": ["600 g de carne picada", "2 huevos", "3 g de perejil, y un poco más para la salsa", "2 o 3 dientes de ajo (unos 4 g), y 2 dientes más para la salsa", "30 g de pan rallado", "75 ml de leche", "Sal al gusto", "Media pastilla de Starlux (caldo de carne), en el agua de la salsa", "Harina para rebozar, y una cucharadita pequeña para la salsa", "Unos 65 ml de aceite", "Media cebolla (o un poco, al gusto)", "600 ml de agua", "Laurel"]}, {"slug": "conejo", "title": "Conejo al ajillo", "ingredients": ["1 conejo de 1 kg y 200 g, troceado", "75 ml de aceite", "30 g de ajo", "6 g de perejil", "55 ml de coñac", "300 ml de agua", "Harina", "Sal"]}, {"slug": "lengua", "title": "Lengua de cerdo guisada", "ingredients": ["6 lenguas de cerdo", "Agua y sal, que queden cubiertas", "1 hoja de laurel", "Un trozo de cebolla", "2 dientes de ajo", "Para la salsa: aceite (sin cantidad)", "Un poco de cebolla, bien menuda", "2 ajos", "Una cucharada de harina", "Pimentón", "2 guindillas partidas", "El agua de cocerlas"]}, {"slug": "patatas-importancia", "title": "Patatas a la importancia", "ingredients": ["2 patatas grandes, 500 g", "Medio vaso de harina, y una cucharadita pequeña más para la salsa", "1 o 2 huevos", "100 ml de aceite", "1 diente de ajo", "Unas ramas de perejil", "Un cuarto de cebolla", "650 ml de agua (ella escribió «600, o 700»; Raul fija 650 ml)", "1 hoja de laurel", "1 pastilla de Starlux", "Sal"]}, {"slug": "macarrones", "title": "Macarrones con chorizo y carne picada", "ingredients": ["225 g de macarrones", "300 g de carne picada", "90 g de cebolla", "1 ajo", "Unos 25 ml de aceite, y un poquito más para el chorizo", "Un tarro de tomate de 300 g, más o menos", "90 g de chorizo", "70 g de taquitos de jamón", "1 l de agua", "1 pastilla de Starlux"]}, {"slug": "huevos-rellenos", "title": "Huevos rellenos", "ingredients": ["5 huevos", "1 lata de bonito", "Tomate frito: medio vaso, más o menos, y un poco más para la salsa", "Ajo", "Perejil", "Medio vasito de agua"]}, {"slug": "calamares", "title": "Calamares en su tinta", "ingredients": ["Kilo y medio de calamares", "1 hoja de laurel", "43 o 45 ml de aceite", "La cuarta parte de una cebolla", "1 cucharada de harina", "La tinta del calamar", "250 ml de agua"]}, {"slug": "arroz-con-leche", "title": "Arroz con leche", "ingredients": ["1 litro de leche", "40 o 50 g de azúcar", "45 g de naranja con cáscara", "130 g de arroz", "Canela"]}]</script>
+<script src="../assets/compra.js"></script>
+<script>
+(function () {
+  const DATA = JSON.parse(document.getElementById("compra-data").textContent);
+  const bySlug = Object.fromEntries(DATA.map((r) => [r.slug, r]));
+  const $ = (id) => document.getElementById(id);
+  let confirmClear = false;
+
+  function render() {
+    const s = Compra.load();
+    document.querySelectorAll("#pick input").forEach((cb) => (cb.checked = s.slugs.includes(cb.dataset.slug)));
+    const list = $("list");
+    list.innerHTML = "";
+    s.slugs.filter((slug) => bySlug[slug]).forEach((slug) => {
+      const r = bySlug[slug];
+      const h = document.createElement("div");
+      h.className = "group-label";
+      h.textContent = r.title;
+      const ul = document.createElement("ul");
+      ul.className = "ingr";
+      r.ingredients.forEach((html, i) => {
+        const key = slug + ":" + i;
+        const li = document.createElement("li");
+        li.innerHTML = '<label><input type="checkbox" id="c-' + slug + "-" + i + '"><span>' + html + "</span></label>";
+        const cb = li.querySelector("input");
+        cb.checked = !!s.checked[key];
+        cb.onchange = () => { const t = Compra.load(); t.checked[key] = cb.checked; Compra.save(t); };
+        ul.appendChild(li);
+      });
+      list.append(h, ul);
+    });
+    const any = s.slugs.length > 0;
+    $("list-empty").hidden = any;
+    $("list-actions").hidden = !any;
+  }
+
+  document.querySelectorAll("#pick input").forEach((cb) => {
+    cb.onchange = () => { if (Compra.has(cb.dataset.slug) !== cb.checked) Compra.toggle(cb.dataset.slug); render(); };
+  });
+
+  function asText() {
+    const s = Compra.load(), tmp = document.createElement("div");
+    return s.slugs.filter((slug) => bySlug[slug]).map((slug) => {
+      const r = bySlug[slug];
+      const lines = r.ingredients.map((html, i) => { tmp.innerHTML = html; return (s.checked[slug + ":" + i] ? "✓ " : "• ") + tmp.textContent; });
+      return r.title + "\n" + lines.join("\n");
+    }).join("\n\n");
+  }
+  $("copy").onclick = () => {
+    const text = asText();
+    const done = () => ($("copy-msg").textContent = "Copiada. Pégala en un mensaje o en las notas.");
+    try {
+      navigator.clipboard.writeText(text).then(done, () => ($("copy-msg").textContent = "No se pudo copiar en este móvil."));
+    } catch (e) { $("copy-msg").textContent = "No se pudo copiar en este móvil."; }
+  };
+  $("clear").onclick = () => {
+    if (!confirmClear) { confirmClear = true; $("clear").textContent = "Toca otra vez para vaciar"; return; }
+    confirmClear = false; $("clear").textContent = "Vaciar";
+    Compra.save({ slugs: [], checked: {} }); $("copy-msg").textContent = ""; render();
+  };
+  render();
+})();
+</script>
+</body>
+</html>

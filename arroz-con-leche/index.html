@@ -8,6 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Kalam:wght@400&display=swap">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Li You">
 <title>Arroz con leche · Recetario de Li You</title>
 <meta name="description" content="Arroz con leche, del cuaderno de recetas de Li You.">
 <link rel="stylesheet" href="../assets/style.css">
@@ -32,6 +36,10 @@
   <section class="view" id="v-receta">
     <p class="version">Versión editada para cocinar. Lo que ella escribió, palabra por palabra, está en «Cuaderno».</p>
     <button class="btn-cook" id="start-cook" type="button">Cocinar paso a paso</button>
+    <div class="list-actions">
+      <button type="button" class="timer-btn" id="to-list" aria-pressed="false">Añadir a la lista de la compra</button>
+      <a class="small" href="../compra/">Ver la lista</a>
+    </div>
 
     <div>
       <h2>Ingredientes</h2>
@@ -131,6 +139,7 @@
 </div>
 
 <script type="application/json" id="receta-data">{"slug": "arroz-con-leche", "steps": [{"phase": "", "html": "Poner a hervir la leche. Agregar el azúcar y la naranja.", "timers": []}, {"phase": "", "html": "Cuando empiece a hervir, agregar el arroz y dejarlo cocer 15 minutos.", "timers": [{"label": "15 min", "seconds": 900}]}, {"phase": "", "html": "Cuando esté cocido, exprimir bien la naranja achuchando con un tenedor.", "timers": []}, {"phase": "", "html": "Luego dejarlo reposar y repartirlo en 4 copas.", "timers": []}, {"phase": "", "html": "Dejarlo enfriar y luego al frigo.", "timers": []}, {"phase": "", "html": "Agregar la canela por encima, al gusto.", "timers": []}]}</script>
+<script src="../assets/compra.js"></script>
 <script src="../assets/receta.js"></script>
 </body>
 </html>

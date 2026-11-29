@@ -8,6 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Kalam:wght@400&display=swap">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Li You">
 <title>Croquetas de cocido · Recetario de Li You</title>
 <meta name="description" content="Croquetas de cocido, del cuaderno de recetas de Li You.">
 <link rel="stylesheet" href="../assets/style.css">
@@ -32,6 +36,10 @@
   <section class="view" id="v-receta">
     <p class="version">Versión editada para cocinar. Lo que ella escribió, palabra por palabra, está en «Cuaderno».</p>
     <button class="btn-cook" id="start-cook" type="button">Cocinar paso a paso</button>
+    <div class="list-actions">
+      <button type="button" class="timer-btn" id="to-list" aria-pressed="false">Añadir a la lista de la compra</button>
+      <a class="small" href="../compra/">Ver la lista</a>
+    </div>
 
     <div>
       <h2>Ingredientes</h2>
@@ -159,6 +167,7 @@
 </div>
 
 <script type="application/json" id="receta-data">{"slug": "croquetas", "steps": [{"phase": "La masa", "html": "Picar bien picadito todo lo que sobre del cocido: la carne, el jamón, el chorizo y el tocino, bien escogido, que pese unos 250 g.", "timers": []}, {"phase": "La masa", "html": "Poner la sartén con 90 ml de aceite. Picar 110 g de cebolla bien picadita y rehogar.", "timers": []}, {"phase": "La masa", "html": "Agregar 187 g de harina y rehogar bien. Apartarla y que se enfríe.", "timers": []}, {"phase": "La masa", "html": "Cuando esté fría, agregar 1 litro y medio de leche y remover bien para que no se formen grumos.", "timers": []}, {"phase": "La masa", "html": "Poner al fuego y seguir removiendo hasta que haga «cloclo», o sea, que empiece a hervir.", "timers": []}, {"phase": "La masa", "html": "Luego agregar el picadillo y seguir removiendo hasta que esté bien ligado.", "timers": []}, {"phase": "La masa", "html": "Ponerlo en una fuente y taparlo con papel transparente. Se deja enfriar y luego al frigo. Al día siguiente se hacen.", "timers": []}, {"phase": "Modo de hacerlas", "html": "Coger un poco de masa con una cuchara o un tenedor y enrollarlas con la mano.", "timers": []}, {"phase": "Modo de hacerlas", "html": "Pasarlas por pan rallado, un poquito.", "timers": []}, {"phase": "Modo de hacerlas", "html": "Cuando las tengáis todas hechas, las pasáis por huevo batido (2 o 3 huevos) y otra vez por pan rallado, y las colocáis en bandejas.", "timers": []}, {"phase": "Modo de hacerlas", "html": "Freír con abundante aceite.", "timers": []}]}</script>
+<script src="../assets/compra.js"></script>
 <script src="../assets/receta.js"></script>
 </body>
 </html>

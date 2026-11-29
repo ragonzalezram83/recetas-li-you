@@ -8,6 +8,8 @@ import json
 import os
 import re
 
+import hashlib
+
 import segno
 from jinja2 import Environment, FileSystemLoader
 
@@ -102,18 +104,36 @@ env.filters["md"] = md
 chapters = [{"id": cid, "title": t, "recipes": [r for r in recipes if r["chapter"] == cid]} for cid, t in fotos["chapters"]]
 
 with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
-    f.write(env.get_template("index.html").render(chapters=chapters, base_url=BASE_URL))
+    f.write(env.get_template("index.html").render(chapters=chapters, base_url=BASE_URL, root=""))
 
 os.makedirs(os.path.join(ROOT, "qr"), exist_ok=True)
 for r in recipes:
     d = os.path.join(ROOT, r["slug"])
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
-        f.write(env.get_template("receta.html").render(r=r))
+        f.write(env.get_template("receta.html").render(r=r, root="../"))
     qr = segno.make(r["url"], error="m")
     qr.save(os.path.join(ROOT, "qr", r["slug"] + ".svg"), scale=10, border=2, dark="#1f2430")
     qr.save(os.path.join(ROOT, "qr", r["slug"] + ".png"), scale=20, border=2, dark="#1f2430")
 
 segno.make(BASE_URL, error="m").save(os.path.join(ROOT, "qr", "portada.svg"), scale=10, border=2, dark="#1f2430")
 segno.make(BASE_URL, error="m").save(os.path.join(ROOT, "qr", "portada.png"), scale=20, border=2, dark="#1f2430")
+# Lista de la compra
+os.makedirs(os.path.join(ROOT, "compra"), exist_ok=True)
+compra = [{"slug": r["slug"], "title": r["title"], "ingredients": [md(i) for i in r["ingredients"]]} for c in chapters for r in c["recipes"]]
+with open(os.path.join(ROOT, "compra", "index.html"), "w", encoding="utf-8") as f:
+    f.write(env.get_template("compra.html").render(
+        recipes=[r for c in chapters for r in c["recipes"]], root="../",
+        data=json.dumps(compra, ensure_ascii=False).replace("</", "<\\/")))
+
+# Uso sin conexión: páginas, estilos y portadas se guardan al instalar; el resto, al verlo
+precache = ["./", "compra/", "manifest.webmanifest", "assets/style.css", "assets/receta.js", "assets/compra.js",
+            "assets/icon-192.png", "assets/icon-512.png"]
+precache += [r["slug"] + "/" for r in recipes] + sorted({r["hero"] for r in recipes})
+h = hashlib.sha1()
+for rel in ["index.html", "compra/index.html", "assets/style.css", "assets/receta.js", "assets/compra.js"] + [r["slug"] + "/index.html" for r in recipes]:
+    h.update(open(os.path.join(ROOT, rel), "rb").read())
+with open(os.path.join(ROOT, "sw.js"), "w", encoding="utf-8") as f:
+    f.write(env.get_template("sw.js").render(version=h.hexdigest()[:10], precache=json.dumps(precache, ensure_ascii=False, indent=2)))
+
 print(f"{len(recipes)} recetas generadas")

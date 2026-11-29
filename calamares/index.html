@@ -8,6 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Kalam:wght@400&display=swap">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Li You">
 <title>Calamares en su tinta · Recetario de Li You</title>
 <meta name="description" content="Calamares en su tinta, del cuaderno de recetas de Li You.">
 <link rel="stylesheet" href="../assets/style.css">
@@ -32,6 +36,10 @@
   <section class="view" id="v-receta">
     <p class="version">Versión editada para cocinar. Lo que ella escribió, palabra por palabra, está en «Cuaderno».</p>
     <button class="btn-cook" id="start-cook" type="button">Cocinar paso a paso</button>
+    <div class="list-actions">
+      <button type="button" class="timer-btn" id="to-list" aria-pressed="false">Añadir a la lista de la compra</button>
+      <a class="small" href="../compra/">Ver la lista</a>
+    </div>
 
     <div>
       <h2>Ingredientes</h2>
@@ -89,7 +97,7 @@
     
     <p class="version">Transcripción fiel, con su ortografía. Lo que va entre corchetes son aclaraciones de la transcripción.</p>
     <blockquote class="fiel">
-      <p>Calamares en su tinta (2 personas)</p><p>kilo y medio de calamares una hoja de laurel aceite 43, o 45 ml. la 4º parte de una cebolla una cucharada de harina la tinta del calamar</p><p>(modo de hacerlo)</p><p>labar y limpiar bien los calamares, trocearlos, no muy pequeños ponerlos en una cazuela <span class="ed">[palabra tachada]</span> con agua 250 <span class="ed">[la cifra del medio está escrita encima de otra; Raul confirma 250]</span> ml, ponerlos a cocer, cuando esten cocidos poner una sarten, con la aceite picar la cebolla menudita cuando este pochada añadir el harina para que se refrie, machacar la tinta en el mortero y con el agua de cocerlos echarla en el mortero y luego en la sarten, darle bueltas para hacer la salsa, despues agregar los Calamares a la salsa y remover que cuezan un poco, unos 5 mtos</p>
+      <p>Calamares en su tinta (2 personas)</p><p>kilo y medio de calamares una hoja de laurel aceite 43, o 45 ml. la 4º parte de una cebolla una cucharada de harina la tinta del calamar</p><p>(modo de hacerlo)</p><p>labar y limpiar bien los calamares, trocearlos, no muy pequeños ponerlos en una cazuela <span class="ed">[palabra tachada]</span> con agua 250 <span class="ed">[la cifra del medio está escrita encima de otra]</span> ml, ponerlos a cocer, cuando esten cocidos poner una sarten, con la aceite picar la cebolla menudita cuando este pochada añadir el harina para que se refrie, machacar la tinta en el mortero y con el agua de cocerlos echarla en el mortero y luego en la sarten, darle bueltas para hacer la salsa, despues agregar los Calamares a la salsa y remover que cuezan un poco, unos 5 mtos</p>
     </blockquote>
     
     <div class="margin-note">
@@ -144,6 +152,7 @@
 </div>
 
 <script type="application/json" id="receta-data">{"slug": "calamares", "steps": [{"phase": "", "html": "Lavar y limpiar bien los calamares y trocearlos, no muy pequeños.", "timers": []}, {"phase": "", "html": "Ponerlos en una cazuela con el agua y el laurel, y ponerlos a cocer.", "timers": []}, {"phase": "", "html": "Cuando estén cocidos, poner una sartén con el aceite y picar la cebolla menudita.", "timers": []}, {"phase": "", "html": "Cuando esté pochada, añadir la harina para que se refría.", "timers": []}, {"phase": "", "html": "Machacar la tinta en el mortero. Con el agua de cocerlos, echarla en el mortero y luego en la sartén. Darle vueltas para hacer la salsa.", "timers": []}, {"phase": "", "html": "Después, agregar los calamares a la salsa, remover y que cuezan un poco, unos 5 minutos.", "timers": [{"label": "5 min", "seconds": 300}]}]}</script>
+<script src="../assets/compra.js"></script>
 <script src="../assets/receta.js"></script>
 </body>
 </html>

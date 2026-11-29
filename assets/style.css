@@ -129,3 +129,8 @@ footer { font-size: .85rem; color: var(--ink-soft); padding-top: 2.5rem; display
 .progress { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; margin: .6rem auto 0; max-width: 40rem }
 .progress i { display: block; height: 100%; background: var(--pen); transition: width .2s }
 @media (prefers-reduced-motion: reduce) { .progress i { transition: none } }
+
+/* Lista de la compra */
+.list-actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center }
+.timer-btn[aria-pressed="true"] { background: var(--pen); color: var(--paper) }
+#pick input:checked + span { text-decoration: none; color: var(--ink); font-weight: 700 }

@@ -8,6 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Kalam:wght@400&display=swap">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Li You">
 <title>Huevos rellenos · Recetario de Li You</title>
 <meta name="description" content="Huevos rellenos, del cuaderno de recetas de Li You.">
 <link rel="stylesheet" href="../assets/style.css">
@@ -32,6 +36,10 @@
   <section class="view" id="v-receta">
     <p class="version">Versión editada para cocinar. Lo que ella escribió, palabra por palabra, está en «Cuaderno».</p>
     <button class="btn-cook" id="start-cook" type="button">Cocinar paso a paso</button>
+    <div class="list-actions">
+      <button type="button" class="timer-btn" id="to-list" aria-pressed="false">Añadir a la lista de la compra</button>
+      <a class="small" href="../compra/">Ver la lista</a>
+    </div>
 
     <div>
       <h2>Ingredientes</h2>
@@ -138,6 +146,7 @@
 </div>
 
 <script type="application/json" id="receta-data">{"slug": "huevos-rellenos", "steps": [{"phase": "", "html": "Cocer los huevos, pelarlos y cortarlos por la mitad.", "timers": []}, {"phase": "", "html": "Poner en un plato las yemas y la lata de bonito con el tomate frito (medio vaso, más o menos). Remover para unirlo todo.", "timers": []}, {"phase": "", "html": "Rellenar las claras y colocarlas en una cazuela.", "timers": []}, {"phase": "", "html": "Machacar el ajo y el perejil, y agregar medio vasito de agua y un poco de tomate.", "timers": []}, {"phase": "", "html": "Verterlo en el plato de las sobras de rellenar y echarlo a la cazuela por encima de los huevos, para que dé un hervor y se calienten.", "timers": []}, {"phase": "", "html": "Y servir.", "timers": []}]}</script>
+<script src="../assets/compra.js"></script>
 <script src="../assets/receta.js"></script>
 </body>
 </html>

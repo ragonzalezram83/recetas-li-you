@@ -31,7 +31,8 @@ for ln in lines:
     if ln.startswith("### B."): sec="B"; sub=None; continue
     if not ln.strip(): continue
     if sec=="A":
-        if ln.startswith("> "): cur["transcription"].append(ln[2:])
+        # El libro impreso no lleva las confirmaciones de Raul dentro de los corchetes
+        if ln.startswith("> "): cur["transcription"].append(re.sub(r";\s*Raul confirma [^\]]+\]", "]", ln[2:]))
         else:
             m = re.match(r"_(.+?):_\s*(.*)", ln)
             cur["margin"].append({"label": m.group(1), "text": m.group(2)} if m else {"label":"", "text": ln})

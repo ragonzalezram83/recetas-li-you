@@ -16,6 +16,6 @@ Las dudas se muestran como `POR CONFIRMAR`. No se añade ningún ingrediente, ca
 
 1. `data/transcripciones.md` es la copia del documento de trabajo (`tools/doc_to_md.py` la genera desde la lectura del doc). `tools/parse_doc.py data/transcripciones.md data/recetas.json` la convierte en datos.
 2. `data/fotos.json` dice qué foto va de portada en cada receta.
-3. `python3 tools/build.py` genera `index.html`, una carpeta por receta y los QR en `qr/` (necesita `pip install segno jinja2`).
+3. `python3 tools/build.py` genera `index.html`, una carpeta por receta, la lista de la compra (`compra/`), el `sw.js` para usarla sin conexión y los QR en `qr/` (necesita `pip install segno jinja2`).
 
 Las fotos en las que sale gente no están publicadas.

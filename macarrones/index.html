@@ -8,6 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Kalam:wght@400&display=swap">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Li You">
 <title>Macarrones con chorizo y carne picada · Recetario de Li You</title>
 <meta name="description" content="Macarrones con chorizo y carne picada, del cuaderno de recetas de Li You.">
 <link rel="stylesheet" href="../assets/style.css">
@@ -32,6 +36,10 @@
   <section class="view" id="v-receta">
     <p class="version">Versión editada para cocinar. Lo que ella escribió, palabra por palabra, está en «Cuaderno».</p>
     <button class="btn-cook" id="start-cook" type="button">Cocinar paso a paso</button>
+    <div class="list-actions">
+      <button type="button" class="timer-btn" id="to-list" aria-pressed="false">Añadir a la lista de la compra</button>
+      <a class="small" href="../compra/">Ver la lista</a>
+    </div>
 
     <div>
       <h2>Ingredientes</h2>
@@ -92,7 +100,7 @@
     
     <p class="version">Transcripción fiel, con su ortografía. Lo que va entre corchetes son aclaraciones de la transcripción.</p>
     <blockquote class="fiel">
-      <p>Macarrones con chorizo y carne picada (4 perso.)</p><p>carne picada 300 gr. cebolla 90 <span class="ed">[la primera cifra está escrita encima de otra; Raul confirma 90]</span> gr. ajos 1 aceite unos 25 ml. tomate un tarro de 300 gr. mas, o menos, chorizo 90 gr., taquitos de jamón 70 gr.</p><p>(cocinar)</p><p>poner la sarten con la aceite picar la cebolla y el ajo, dejar que se poche, y agregar la carne picada reogar bien y agregar el tomate, y dejarlo en la sarten. poner una casuela con un 1l de agua y una pastilla de extarlus cuando este cociendo añadir los macarrones 225 gr. (cocer al gusto) remover para que no se pegen, despues de cocidos, ponerlos en un escurridor y pasarlos por agua fria y ponerlos en la cazuela, agregar el sofrito, y remover; en otra Sarten, con un poquito de aceite poner, las rajitas de chorizo y los taquitos de jamón que se refrian un poco, y agregar a la cazuela y remoberlo todo bien (calentar y servir)</p>
+      <p>Macarrones con chorizo y carne picada (4 perso.)</p><p>carne picada 300 gr. cebolla 90 <span class="ed">[la primera cifra está escrita encima de otra]</span> gr. ajos 1 aceite unos 25 ml. tomate un tarro de 300 gr. mas, o menos, chorizo 90 gr., taquitos de jamón 70 gr.</p><p>(cocinar)</p><p>poner la sarten con la aceite picar la cebolla y el ajo, dejar que se poche, y agregar la carne picada reogar bien y agregar el tomate, y dejarlo en la sarten. poner una casuela con un 1l de agua y una pastilla de extarlus cuando este cociendo añadir los macarrones 225 gr. (cocer al gusto) remover para que no se pegen, despues de cocidos, ponerlos en un escurridor y pasarlos por agua fria y ponerlos en la cazuela, agregar el sofrito, y remover; en otra Sarten, con un poquito de aceite poner, las rajitas de chorizo y los taquitos de jamón que se refrian un poco, y agregar a la cazuela y remoberlo todo bien (calentar y servir)</p>
     </blockquote>
     
   </section>
@@ -137,6 +145,7 @@
 </div>
 
 <script type="application/json" id="receta-data">{"slug": "macarrones", "steps": [{"phase": "", "html": "Poner la sartén con el aceite. Picar la cebolla y el ajo y dejar que se poche.", "timers": []}, {"phase": "", "html": "Agregar la carne picada y rehogar bien. Agregar el tomate y dejarlo en la sartén.", "timers": []}, {"phase": "", "html": "Poner una cazuela con 1 l de agua y una pastilla de Starlux. Cuando esté cociendo, añadir los macarrones (cocer al gusto) y remover para que no se peguen.", "timers": []}, {"phase": "", "html": "Después de cocidos, ponerlos en un escurridor, pasarlos por agua fría y ponerlos en la cazuela. Agregar el sofrito y remover.", "timers": []}, {"phase": "", "html": "En otra sartén, con un poquito de aceite, poner las rajitas de chorizo y los taquitos de jamón, que se refrían un poco.", "timers": []}, {"phase": "", "html": "Agregarlo a la cazuela y removerlo todo bien. Calentar y servir.", "timers": []}]}</script>
+<script src="../assets/compra.js"></script>
 <script src="../assets/receta.js"></script>
 </body>
 </html>

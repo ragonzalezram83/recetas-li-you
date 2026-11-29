@@ -8,6 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Kalam:wght@400&display=swap">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Li You">
 <title>Lengua de cerdo guisada · Recetario de Li You</title>
 <meta name="description" content="Lengua de cerdo guisada, del cuaderno de recetas de Li You.">
 <link rel="stylesheet" href="../assets/style.css">
@@ -32,6 +36,10 @@
   <section class="view" id="v-receta">
     <p class="version">Versión editada para cocinar. Lo que ella escribió, palabra por palabra, está en «Cuaderno».</p>
     <button class="btn-cook" id="start-cook" type="button">Cocinar paso a paso</button>
+    <div class="list-actions">
+      <button type="button" class="timer-btn" id="to-list" aria-pressed="false">Añadir a la lista de la compra</button>
+      <a class="small" href="../compra/">Ver la lista</a>
+    </div>
 
     <div>
       <h2>Ingredientes</h2>
@@ -154,6 +162,7 @@
 </div>
 
 <script type="application/json" id="receta-data">{"slug": "lengua", "steps": [{"phase": "", "html": "Las lenguas se lavan y se ponen en la olla a presión con agua y sal, que queden cubiertas de agua.", "timers": []}, {"phase": "", "html": "Poner una hoja de laurel, un trozo de cebolla y 2 dientes de ajo.", "timers": []}, {"phase": "", "html": "Dejarlas cocer 35 minutos.", "timers": [{"label": "35 min", "seconds": 2100}]}, {"phase": "", "html": "Cuando se enfríen, se sacan y se pelan.", "timers": []}, {"phase": "", "html": "Luego, cuando estén bien limpias, se cortan, y se prepara la salsa.", "timers": []}, {"phase": "", "html": "Se pone una cazuela con aceite. Se pica un poco de cebolla bien menuda y dos ajos.", "timers": []}, {"phase": "", "html": "Se rehoga bien, que se dore un poco, con una cucharada de harina y pimentón, y 2 guindillas partidas.", "timers": []}, {"phase": "", "html": "Y se echa el agua de cocerlas, prácticamente toda si cabe, y con ella los trozos de lengua (Raul).", "timers": []}, {"phase": "", "html": "Cuando esté cociendo, se deja de diez a 15 minutos; depende de cómo estén de cocidas.", "timers": [{"label": "15 min", "seconds": 900}]}]}</script>
+<script src="../assets/compra.js"></script>
 <script src="../assets/receta.js"></script>
 </body>
 </html>

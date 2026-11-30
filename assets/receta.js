@@ -64,8 +64,40 @@
     Object.entries(timers).forEach(([key, t]) => {
       if (!t.rang && Date.now() >= t.end) { t.rang = true; beep(); }
     });
-    document.querySelectorAll(".timer-btn").forEach((b) => paintTimer(b, b.dataset.key));
+    document.querySelectorAll(".timer-btn[data-key]").forEach((b) => paintTimer(b, b.dataset.key));
+    paintFree();
   }, 500);
+
+  // Temporizador libre: los minutos los elige quien cocina
+  let freeMin = 10;
+  try { freeMin = Number(localStorage.getItem("temporizador-min")) || 10; } catch (e) {}
+  function paintFree() {
+    const t = timers.libre, start = $("ft-start"), float = $("ft-float");
+    $("ft-min").textContent = freeMin;
+    if (!t) { start.className = "timer-btn"; start.textContent = "Empezar"; float.hidden = true; return; }
+    const left = Math.max(0, Math.round((t.end - Date.now()) / 1000));
+    const label = left === 0 ? "¡Tiempo!" : fmt(left);
+    start.className = "timer-btn " + (left === 0 ? "done" : "running");
+    start.textContent = label + " · parar";
+    float.hidden = false;
+    float.className = "timer-btn ft-float " + (left === 0 ? "done" : "running");
+    float.textContent = "⏱ " + label + " · parar";
+  }
+  function setMin(m) {
+    freeMin = Math.min(240, Math.max(1, m));
+    try { localStorage.setItem("temporizador-min", String(freeMin)); } catch (e) {}
+    paintFree();
+  }
+  function toggleFree() {
+    if (audio === null) { try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+    if (timers.libre) delete timers.libre;
+    else timers.libre = { end: Date.now() + freeMin * 60000 };
+    paintFree();
+  }
+  document.querySelectorAll("[data-ft]").forEach((b) => (b.onclick = () => setMin(freeMin + Number(b.dataset.ft))));
+  $("ft-start").onclick = toggleFree;
+  $("ft-float").onclick = toggleFree;
+  paintFree();
 
   // Modo cocina
   const cook = $("cook");
@@ -99,9 +131,15 @@
     $("cook-next").textContent = idx === R.steps.length - 1 ? "Terminar" : "Siguiente";
     $("cook-bar").style.width = ((idx + 1) / R.steps.length) * 100 + "%";
   }
-  function openCook() { idx = 0; cook.hidden = false; document.body.style.overflow = "hidden"; render(); keepAwake(); }
+  const ftHome = $("free-timer").parentNode, ftNext = $("free-timer").nextSibling;
+  function openCook() {
+    idx = 0; cook.hidden = false; document.body.style.overflow = "hidden";
+    $("cook-free").appendChild($("free-timer"));
+    render(); keepAwake();
+  }
   function closeCook() {
     cook.hidden = true; document.body.style.overflow = "";
+    ftHome.insertBefore($("free-timer"), ftNext);
     try { lock && lock.release(); } catch (e) {}
     lock = null;
   }

@@ -1,5 +1,5 @@
 // Guarda la web en el móvil para que las recetas abran sin conexión.
-const CACHE = "recetario-46746aaacb";
+const CACHE = "recetario-c1613228d7";
 const PRECACHE = [
   "./",
   "compra/",

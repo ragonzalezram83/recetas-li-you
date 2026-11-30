@@ -114,7 +114,7 @@ footer { font-size: .85rem; color: var(--ink-soft); padding-top: 2.5rem; display
 /* Modo cocina */
 #cook { position: fixed; inset: 0; z-index: 20; background: var(--paper); display: grid; grid-template-rows: auto 1fr auto; padding: calc(env(safe-area-inset-top, 0px) + 12px) max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 12px) max(16px, env(safe-area-inset-left, 0px)) }
 .cook-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: var(--ink-soft); max-width: 40rem; width: 100%; margin: 0 auto }
-.cook-top button, .timer-btn { background: var(--card); border: 1px solid var(--line); color: var(--ink); border-radius: 99px; padding: .45rem 1rem; font: inherit; cursor: pointer }
+.cook-top button, .timer-btn, .pill-btn { background: var(--card); border: 1px solid var(--line); color: var(--ink); border-radius: 99px; padding: .45rem 1rem; font: inherit; cursor: pointer }
 .cook-body { display: grid; align-content: center; gap: 1rem; max-width: 40rem; width: 100%; margin: 0 auto; overflow: auto; min-height: 0 }
 .cook-phase { font: 1.3rem var(--f-hand); color: var(--tomato) }
 .cook-text { font: 1.65rem/1.4 var(--f-body); margin: 0 }
@@ -132,5 +132,13 @@ footer { font-size: .85rem; color: var(--ink-soft); padding-top: 2.5rem; display
 
 /* Lista de la compra */
 .list-actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center }
-.timer-btn[aria-pressed="true"] { background: var(--pen); color: var(--paper) }
+.pill-btn[aria-pressed="true"] { background: var(--pen); color: var(--paper) }
 #pick input:checked + span { text-decoration: none; color: var(--ink); font-weight: 700 }
+
+/* Temporizador libre */
+.free-timer { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .75rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card) }
+.ft-label { font-weight: 700; margin-right: auto; width: 100% }
+.ft-value { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 4.5rem; text-align: center }
+.free-timer .pill-btn { padding: .45rem .75rem }
+#cook-free .free-timer { margin-top: .5rem }
+.ft-float { position: fixed; z-index: 25; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 96px); box-shadow: 0 4px 14px rgba(0,0,0,.18) }
